@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon emploi du temps</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="auth">
+  <button class="btn" id="lookA" style="position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px">🎨 Apparence</button>
+  <div class="card">
+    <h1>Mon emploi du temps</h1>
+    <p>Vos comptes et activités restent dans ce navigateur, sur cet ordinateur.</p>
+    <div class="tabs"><button id="tl" class="on">Se connecter</button><button id="tr">Créer un compte</button></div>
+    <label for="u">Nom d’utilisateur</label><input id="u" autocomplete="username">
+    <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+    <div id="pw2w" class="hide"><label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" autocomplete="new-password"></div>
+    <div id="regw" class="hide"><label for="em">E-mail pour les rappels (facultatif)</label><input id="em" type="email" autocomplete="email" placeholder="vous@exemple.com"><label class="chk"><input type="checkbox" id="rem" checked> <span>Me rappeler chaque activité</span> <select id="lead"></select></label><p class="hint">Décochez la case pour ne recevoir aucun rappel. Vous pourrez tout modifier plus tard dans « Rappels ».</p></div>
+    <div class="err" id="aerr"></div>
+    <div class="acts"><button class="btn p" id="go" style="width:100%">Se connecter</button></div>
+  </div>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <h2 id="title"></h2>
+    <button class="btn" id="prev" aria-label="Semaine précédente">‹</button>
+    <button class="btn" id="today">Aujourd’hui</button>
+    <button class="btn" id="next" aria-label="Semaine suivante">›</button>
+    <input type="date" id="jump" style="width:auto" aria-label="Aller à la date">
+    <span class="sp"></span>
+    <span class="who" id="who"></span>
+    <button class="btn p" id="add">+ Activité</button>
+    <button class="btn" id="lk">🎨 Apparence</button><button class="btn" id="rb">🔔 Rappels</button><button class="btn" id="exp">Exporter</button>
+    <button class="btn" id="imp">Importer</button>
+    <input type="file" id="file" accept=".json" class="hide">
+    <button class="btn" id="out">Déconnexion</button>
+  </header>
+  <main>
+    <div class="status" id="status"></div>
+    <div class="wrap"><div class="grid" id="grid"></div></div>
+    <div class="empty" id="msg"></div>
+  </main>
+</section>
+
+<div id="md" class="hide"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
